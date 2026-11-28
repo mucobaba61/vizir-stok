@@ -1,0 +1,22 @@
+VIZIR STOK V1.0 — iPhone odaklı bağımsız stok uygulaması
+
+KURULUM (GitHub Pages)
+1. ZIP dosyasını açın. Muhasebe deponuzu kullanmayın. GitHub'da vizir-stok adlı ayrı bir repository oluşturun.
+2. Bu paketteki index.html, app.js, barcode.js, sw.js, manifest.webmanifest, icon-192.png ve icon-512.png dosyalarını yeni repository'nin kök dizinine yükleyip Commit changes yapın.
+3. Settings > Pages > Build and deployment: Deploy from a branch, main ve / (root) seçin, Save.
+4. Pages yayına alındığında orada görünen HTTPS adresini iPhone Safari'de açın. Paylaş > Ana Ekrana Ekle (varsa Web Uygulaması Olarak Aç açık olsun).
+5. Ana ekrandaki VIZIR STOK simgesinden açın. İnternet açıkken ilk yükleme tamamlandıktan sonra uygulamayı kapatıp uçak modunda tekrar açarak çevrimdışı çalışmayı test edin.
+6. Barkod > Kamerayı aç > izin ver. Yaygın EAN-13/EAN-8/UPC-A barkodları desteklenir. Fiziksel iPhone kamera testi yapılmamıştır; barkodu elle yazma alternatifi vardır.
+
+KULLANIM
+- Önce tedarikçi ekleyin; varsa başlangıç borcunu yazın.
+- Yeni ürün ekleyin: mevcut stok, barkod, son alış, manuel veya yüzdelik satış fiyatı.
+- Ürün formundaki başlangıç stok miktarı borç yazmaz. Yeni gelen malları Mal alımı ekranından kaydedin.
+- Eksik listesi > Geldi: gerçek miktarı, birim fiyatı, tedarikçiyi ve ödeme şeklini seçin. Kalan miktarı listede tutabilirsiniz.
+- Ödeme kaydetme tedarikçinin cari borcunu düşürür. Diğer > Son işlemi geri al yalnızca son işlemi geri alır.
+- Diğer > Yedek indir ile JSON dosyasını düzenli olarak Dosyalar uygulamasında saklayın. Yedek yükleme mevcut kayıtların yerine geçer.
+
+ÖNEMLİ
+- Uygulama verileri cihazın yerel web deposunda saklanır; GitHub'a stok/borç verileri gönderilmez. Ortak veritabanı ve muhasebe bağlantısı yoktur. Telefon veya site verileri silinirse kayıtlar kaybolabilir.
+- İlk çevrimdışı yükleme için HTTPS yayın gerekir. GitHub Pages henüz kurulmamıştır; iPhone ve gerçek çevrimdışı yükleme testleri kullanıcı cihazında yapılmalıdır.
+- Stok alış değeri son alış fiyatıyla yaklaşık hesaplanır, gerçek maliyet muhasebesi değildir. Uygulama ilk açılışta boş gelir.

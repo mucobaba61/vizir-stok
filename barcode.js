@@ -1,0 +1,10 @@
+/* Offline EAN-13 / EAN-8 / UPC-A decoder. No external dependencies. */
+(function(root){
+const L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+const R=L.map(s=>s.replace(/[01]/g,c=>c==='0'?'1':'0'));
+const G=R.map(s=>s.split('').reverse().join(''));
+const P=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+function valid(s){let sum=0;for(let i=s.length-2,w=3;i>=0;i--,w=4-w)sum+=Number(s[i])*w;return (10-sum%10)%10===Number(s.at(-1))}
+function decodeBits(b){let left=b.length===95?6:4;if(b.slice(0,3)!=='101'||b.slice(-3)!=='101'||b.slice(3+left*7,8+left*7)!=='01010')return null;let a='',p='',r='';for(let i=0;i<left;i++){let x=b.slice(3+i*7,10+i*7),j=L.indexOf(x);if(j>=0){a+=j;p+='L'}else if(left===6&&(j=G.indexOf(x))>=0){a+=j;p+='G'}else return null;let y=b.slice(8+left*7+i*7,15+left*7+i*7),k=R.indexOf(y);if(k<0)return null;r+=k}let s=left===6?P.indexOf(p)+a+r:a+r;if(s.includes('-')||!valid(s))return null;return s}
+function decodeLine(values){let min=255,max=0;for(let v of values){if(v<min)min=v;if(v>max)max=v}if(max-min<45)return null;for(let f of [.5,.38,.62]){let t=min+(max-min)*f;let bits=Array.from(values,v=>v<t?1:0);for(let rev=0;rev<2;rev++){if(rev)bits.reverse();let runs=[];for(let i=0;i<bits.length;){let j=i+1;while(j<bits.length&&bits[j]===bits[i])j++;runs.push({b:bits[i],n:j-i});i=j}for(let i=0;i<runs.length;i++){if(!runs[i].b)continue;for(let [count,modules] of [[59,95],[43,67]]){if(i+count>runs.length)continue;let seg=runs.slice(i,i+count),unit=seg.reduce((a,x)=>a+x.n,0)/modules;if(unit<1.1)continue;if([0,1,2,count-1,count-2,count-3].some(j=>Math.abs(seg[j].n/unit-1)>.7))continue;let str='',bad=false;for(let x of seg){let k=Math.round(x.n/unit);if(k<1||k>4||Math.abs(x.n/unit-k)>.76){bad=true;break}str+=String(x.b).repeat(k)}if(!bad&&str.length===modules){let out=decodeBits(str);if(out)return out}}}}}return null}
+root.VizirBarcode={decodeLine,decodeBits,valid};})(typeof window==='undefined'?globalThis:window);
